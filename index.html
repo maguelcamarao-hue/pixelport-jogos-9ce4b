@@ -36,7 +36,7 @@ paint();onresize=paint
 const list=$('section')
 async function refresh(){
 try{
-const games=await (await fetch('./games.json')).json(),edit=false
+const games=await (await fetch('./games.json?v='+Date.now(),{cache:'no-store'})).json(),edit=false
 $('small').textContent=games.length;list.replaceChildren()
 if(!games.length)list.innerHTML='<aside><svg width="64" height="64" viewBox="0 0 32 32"><path fill="#9263eb" d="M4 3h21v3h3v23H4z"/><path fill="#cbb6ff" d="M6 3h18v2H6zM6 6h2v19H6z"/><path fill="#39265e" d="M10 7h14v12H10zM8 25h16v4H8z"/><path fill="#ff90b5" d="M13 10h3v2h2v-2h3v5h-2v2h-4v-2h-2z"/></svg><h3>Nenhum jogo por aqui ainda</h3>'+'<p>Volte em breve para ver os lançamentos.</p>'+'</aside>'
 for(let game of games){
@@ -46,6 +46,7 @@ let im=el.querySelector('img');im.onerror=()=>im.remove();if(game.cover)im.src=g
 el.querySelector('h3').textContent=game.title;el.querySelector('p').textContent=game.platform;el.querySelector('a').href=game.url;if(game.url.startsWith('/download/')){el.querySelector('a').removeAttribute('target');el.querySelector('a').download=game.url.split('/').pop()}
 list.append(el)
 }
-}catch{list.textContent='Não foi possível carregar a biblioteca. Verifique a conexão e abra o painel novamente.'}}
+}catch{list.textContent='Não foi possível carregar a biblioteca. Atualize a página para tentar novamente.'}}
 refresh()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 </script></html>
