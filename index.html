@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PixelPort | Meus jogos</title>
+<style>[hidden]{display:none!important}dialog{max-height:92dvh;overflow:auto}
+*{box-sizing:border-box}body{margin:0;background:#0d0d16;color:#faf9ff;font:16px system-ui}main,nav{width:min(1120px,90%);margin:auto}nav,.row,header{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{height:88px}b{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px}button,a{cursor:pointer;font:bold 15px system-ui;color:white;background:#7443ea;border:none;border-radius:10px;padding:12px 19px;text-decoration:none}button:hover,a:hover{filter:brightness(1.18)}header{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#291f54;padding:5%;height:clamp(260px,26vw,320px)}canvas,header:after{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-2}header:after{content:'';background:linear-gradient(90deg,#100c2be8,transparent 75%);z-index:-1}h1{font-size:clamp(40px,6vw,74px);letter-spacing:-.06em;margin:0}p{color:#b1aec6;line-height:1.55;margin:8px 0}header p{color:#eee7ff;font-size:18px;max-width:85%}h2{letter-spacing:-1px;font-size:26px;margin:36px 0 20px}small{background:#272339;color:#c8b6ff;padding:4px 10px;border-radius:20px;font:600 14px system-ui;vertical-align:middle}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px;margin-bottom:60px}article,aside,dialog{background:#161622;border:1px solid #302e43;border-radius:16px;padding:24px;color:white}aside{text-align:center;padding:44px 18px;border-style:dashed}h3{font-size:21px;margin:12px 0 4px;overflow-wrap:anywhere}aside button{margin-top:14px}dialog{width:min(440px,94%)}dialog::backdrop{background:#050411bf}label{display:block;margin:16px 0;font-size:14px}input{display:block;width:100%;color:white;background:#0d0d16;padding:12px;border:1px solid #44405d;border-radius:8px;margin-top:6px;font:16px system-ui}.ghost{background:#28263c;color:#d2c4ff}img{width:100%;height:190px;object-fit:cover;border-radius:10px}article .row{margin-top:20px}#err{color:pink}@media(max-width:600px){nav{height:72px}b{font-size:19px}button{padding:11px}header{align-items:flex-start;padding-top:30px}header p{font-size:16px;max-width:65%}header:after{background:linear-gradient(120deg,#100c2bd9,transparent 80%)}}
+</style>
+<nav><b><svg width="38" height="32" viewBox="0 0 19 16"><path fill="#a27aff" d="M3 2h13v2h2v4h1v6h-4v-2h-2v-2H6v2H4v2H0V8h1V4h2z"/><path stroke="#161027" stroke-width="1.6" d="M3 7h5M5.5 4.5v5M12 8h1.7M14.5 6h1.7"/></svg>PixelPort</b></nav>
+<main><header><canvas width="400" height="112"></canvas><div><h1>Meus jogos</h1><p>Escolha um jogo, baixe e divirta-se.</p></div></header>
+<h2>Biblioteca <small>0</small></h2><section>Carregando…</section><p id="notice" role="status"></p></main>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),ctx=c.getContext('2d')
+function paint(){
+let w=c.width=Math.round(112*c.clientWidth/c.clientHeight),m=Math.floor(w*.755)
+function r(x,y,a,b,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),a,b)}
+let g=ctx.createLinearGradient(0,0,0,82)
+;['#261861','#6038b0','#cc60b2','#ff947a','#ffc080'].forEach((v,i)=>g.addColorStop(i/4,v))
+r(0,0,w,112,g)
+let seed=98,rand=()=> (seed=seed*16807%2147483647)/2147483647
+for(let i=0;i<w/2;i++)r(rand()*w,rand()*54,1,1,'#ffeacfaa')
+for(let i=-18;i<=18;i++){let a=Math.round(Math.sqrt(333-i*i));r(m-a,50+i,a*2,1,'#fff4bb')}
+for(let i=0;i<42;i++)r(rand()*w,40+rand()*31,5+rand()*42,1,'#ffb09e88')
+;['#91509e','#5a3987','#342465','#1c1646'].forEach((color,j)=>{
+let noise=0
+for(let x=0;x<w;x++){
+noise=noise*.94+rand()*2-1
+let y=64+j*9+10*Math.cos((x-m)/17+j*.6)+6*Math.sin(x/8+j)+noise
+r(x,y,1,112,color)
+if(j>1&&rand()<.25){let h=3+Math.floor(rand()*11);for(let k=0;k<h;k++){let a=Math.floor(k/4);r(x-a,y-h+k,1+2*a,2,color)}}
+}})
+for(let x=0;x<w;x++){let y=103-10*Math.cos((x-m-16)/31);r(x,y,1,30,'#100e29');r(x,y-rand()*3,1,4,'#100e29')}
+let x=m+13
+r(x,78,13,17,'#100e29');r(x-2,71,17,12,'#100e29')
+for(let i=0;i<6;i++){r(x-2,66+i,i+1,1,'#100e29');r(x+14-i,66+i,i+1,1,'#100e29')}
+r(x+12,91,9,3,'#100e29');r(x+19,87,3,6,'#100e29')
+r(x-1,82,15,3,'#ff526d');for(let i=0;i<24;i++)r(x-i,82+2*Math.sin(i/3)-i/5,1,3,'#ff526d')
+}
+paint();onresize=paint
+const list=$('section')
+async function refresh(){
+try{
+const games=await (await fetch('./games.json')).json(),edit=false
+$('small').textContent=games.length;list.replaceChildren()
+if(!games.length)list.innerHTML='<aside><svg width="64" height="64" viewBox="0 0 32 32"><path fill="#9263eb" d="M4 3h21v3h3v23H4z"/><path fill="#cbb6ff" d="M6 3h18v2H6zM6 6h2v19H6z"/><path fill="#39265e" d="M10 7h14v12H10zM8 25h16v4H8z"/><path fill="#ff90b5" d="M13 10h3v2h2v-2h3v5h-2v2h-4v-2h-2z"/></svg><h3>Nenhum jogo por aqui ainda</h3>'+'<p>Volte em breve para ver os lançamentos.</p>'+'</aside>'
+for(let game of games){
+let el=document.createElement('article')
+el.innerHTML='<img alt=""><h3></h3><p></p><div class="row"><a target="_blank" rel="noopener noreferrer">Baixar jogo</a></div>'
+let im=el.querySelector('img');im.onerror=()=>im.remove();if(game.cover)im.src=game.cover;else im.remove()
+el.querySelector('h3').textContent=game.title;el.querySelector('p').textContent=game.platform;el.querySelector('a').href=game.url;if(game.url.startsWith('/download/')){el.querySelector('a').removeAttribute('target');el.querySelector('a').download=game.url.split('/').pop()}
+list.append(el)
+}
+}catch{list.textContent='Não foi possível carregar a biblioteca. Verifique a conexão e abra o painel novamente.'}}
+refresh()
+</script></html>
